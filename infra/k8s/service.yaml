@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: beautiful-roentgen-ab83dee780-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: beautiful-roentgen-ab83dee780
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

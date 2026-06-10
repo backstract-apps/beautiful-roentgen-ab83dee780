@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: beautiful-roentgen-ab83dee780-route
+  namespace: apps-release
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-01.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-northeast-2-backstractelb-76e0cf-coll-5965ae0bdc49431a864f966228735fcc
+      backendRefs:
+        - name: beautiful-roentgen-ab83dee780-srv
+          port: 80

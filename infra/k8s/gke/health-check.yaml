@@ -1,0 +1,16 @@
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: beautiful-roentgen-ab83dee780-hc
+  namespace: apps-release
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        port: 8080
+        requestPath: /docs
+  targetRef:
+    group: ""
+    kind: Service
+    name: beautiful-roentgen-ab83dee780-srv
